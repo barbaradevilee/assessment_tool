@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Robuust Toetsen — Toolkit voor Docenten HO</title>
+  <meta name="description" content="Interactieve checklist en beslissingsboom voor docenten in het hoger onderwijs om de AI-robuustheid van toetsen te beoordelen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="AI-Robuust Toetsen">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="12" height="12" rx="2" fill="currentColor" opacity="0.9"/>
+          <rect x="20" y="4" width="12" height="12" rx="2" fill="currentColor" opacity="0.5"/>
+          <rect x="4" y="20" width="12" height="12" rx="2" fill="currentColor" opacity="0.5"/>
+          <rect x="20" y="20" width="12" height="12" rx="2" fill="currentColor" opacity="0.2"/>
+          <path d="M10 18 L26 18 M18 10 L18 26" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">AI-Robuust<br><strong>Toetsen</strong></span>
+      </a>
+      <nav class="nav-tabs" aria-label="Hoofdnavigatie">
+        <button class="nav-tab active" data-section="checklist">Checklist</button>
+        <button class="nav-tab" data-section="beslissingsboom">Beslissingsboom</button>
+        <button class="nav-tab" data-section="toetsvormen">Toetsvormen</button>
+        <button class="nav-tab" data-section="examencommissie">Examencommissie</button>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle aria-label="Schakel naar donkere modus">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Gebaseerd op Npuls 2025 & HvA-richtlijnen</div>
+        <h1 class="hero-title">Hoe AI-robuust<br><em>is jouw toets?</em></h1>
+        <p class="hero-sub">Een praktische toolkit voor docenten in het hoger onderwijs. Verschuif van kennistoetsing naar vaardigheidsbeoordeling, ontwerp procesgerichte opdrachten en integreer mondelinge reflectiemomenten.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="scrollToSection('checklist')">Start de checklist</button>
+          <button class="btn btn-ghost" onclick="scrollToSection('beslissingsboom')">Ga naar beslissingsboom</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">Dimensies</span></div>
+          <div class="stat"><span class="stat-num">28</span><span class="stat-label">Criteria</span></div>
+          <div class="stat"><span class="stat-num">7</span><span class="stat-label">Vakgebieden</span></div>
+          <div class="stat"><span class="stat-num">2</span><span class="stat-label">Benaderingen</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: CHECKLIST -->
+    <section id="section-checklist" class="content-section active">
+      <div class="container">
+        <div class="section-header">
+          <h2>AI-Robuustheid Checklist</h2>
+          <p>Beoordeel je toets op vier dimensies. Vink aan wat van toepassing is om je score en aanbevelingen te zien.</p>
+          <div class="progress-bar-wrap">
+            <div class="progress-info">
+              <span id="checklist-count">0 van 28 criteria afgevinkt</span>
+              <span id="checklist-score" class="score-badge">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <!-- Dimensie 1: Kennistoetsing → Vaardigheidsbeoordeling -->
+          <div class="checklist-card" data-dimension="1">
+            <div class="card-header">
+              <div class="dimension-icon d1">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div>
+                <h3>Van kennis naar vaardigheid</h3>
+                <p class="card-sub">Verschuiving van kennisreproductie naar aantoonbare competentie</p>
+              </div>
+              <div class="dimension-score" id="d1-score">0/7</div>
+            </div>
+            <div class="checklist-items" id="dim1-items">
+              <label class="check-item">
+                <input type="checkbox" data-dim="1" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Leerdoelen beschrijven aantoonbaar gedrag</strong>
+                  <span>Leerdoelen zijn geformuleerd als meetbare handelingen ('de student analyseert…', 'de student ontwerpt…') in plaats van kennis ('de student kent…').</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="1" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Authenticiteit van de opdracht</strong>
+                  <span>De toets weerspiegelt een beroepsechte situatie of casus die herkenbaar is voor het vakgebied en niet puur academisch.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="1" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Hogere orde denken (Bloom niv. 4–6)</strong>
+                  <span>De toets vraagt analyseren, evalueren of creëren — niet alleen onthouden of begrijpen.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="1" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Transfer naar nieuwe context</strong>
+                  <span>Studenten moeten kennis toepassen op situaties of data die niet letterlijk zijn behandeld in het onderwijs.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="1" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Persoonsgebonden kennisbronnen vereist</strong>
+                  <span>De opdracht vereist inzichten uit interviews, observaties, stagebevindingen of persoonlijke ervaringen die AI niet kan genereren.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="1" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>AI-zelftest uitgevoerd</strong>
+                  <span>De docent heeft de opdracht zelf aan een AI-tool voorgelegd en beoordeeld of het AI-resultaat slaagt. Zo niet: toetsontwerp is bijgesteld.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="1" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Rubric meet competentie, niet alleen product</strong>
+                  <span>Beoordelingscriteria zijn gericht op het demonstreren van inzicht en oordeel, niet uitsluitend op de vorm of volledigheid van het eindproduct.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dimensie 2: Procesgerichte opdrachten -->
+          <div class="checklist-card" data-dimension="2">
+            <div class="card-header">
+              <div class="dimension-icon d2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+              </div>
+              <div>
+                <h3>Procesgerichte opdrachten</h3>
+                <p class="card-sub">Focus op het leerproces en de denkontwikkeling in plaats van het eindproduct</p>
+              </div>
+              <div class="dimension-score" id="d2-score">0/7</div>
+            </div>
+            <div class="checklist-items" id="dim2-items">
+              <label class="check-item">
+                <input type="checkbox" data-dim="2" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Tussentijdse inlevermomenten</strong>
+                  <span>Er zijn verplichte tussenstappen (schets, bronnenlijst, eerste versie, feedback) die het leerproces documenteren en beoordeling mogelijk maken.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="2" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Proceslogboek of portfolio</strong>
+                  <span>Studenten leggen hun ontwerpkeuzes, brongebruik en bijsturing vast in een logboek of portfolio dat mee wordt beoordeeld.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="2" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Transparantie over AI-gebruik vereist</strong>
+                  <span>Studenten moeten aangeven óf en hóe ze AI hebben gebruikt (tool, doel, prompts) conform HvA-transparantievereisten en de OER 2024/25.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="2" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Feedbackcycli ingebouwd</strong>
+                  <span>Feedback van docent of peers is een formeel onderdeel van de toetsopdracht en de verwerking van die feedback is zichtbaar en beoordelbaar.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="2" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Actuele, unieke data of context</strong>
+                  <span>De opdracht vereist recente data, actuele nieuwsfeiten, specifieke lokale context of recente beroepspraktijk die niet in AI-trainingsdata zit.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="2" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Iteratief ontwerp zichtbaar</strong>
+                  <span>De opdracht vraagt meerdere versies of iteraties waarbij de evolutie van het werk traceerbaar en beoordelbaar is.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="2" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Peer assessment component</strong>
+                  <span>Studenten beoordelen elkaars werk met een rubric, wat eigenaarschap en verdieping van begrip stimuleert en sociale interactie toevoegt.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dimensie 3: Mondelinge reflectie -->
+          <div class="checklist-card" data-dimension="3">
+            <div class="card-header">
+              <div class="dimension-icon d3">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <h3>Mondelinge reflectiemomenten</h3>
+                <p class="card-sub">Gesprekken en presentaties die begrip en eigenaarschap zichtbaar maken</p>
+              </div>
+              <div class="dimension-score" id="d3-score">0/7</div>
+            </div>
+            <div class="checklist-items" id="dim3-items">
+              <label class="check-item">
+                <input type="checkbox" data-dim="3" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Mondeling reflectiemoment aanwezig</strong>
+                  <span>Er is minimaal één mondeling gesprek (presentatie, verdediging, of aanvullend gesprek) waarin de student de eigen keuzes toelicht.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="3" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Doorvraagmogelijkheid voor docent</strong>
+                  <span>De docent heeft ruimte om door te vragen op concepten en keuzes, conform de HvA-OER bepaling voor 'aanvullend onderzoek' bij verdenking.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="3" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Spontane toelichting gevraagd</strong>
+                  <span>Studenten moeten zonder voorbereiding specifieke passages of keuzes in hun werk uitleggen ('vertel me over alinea 3...').</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="3" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Hypothetische scenario's besproken</strong>
+                  <span>De student wordt gevraagd te reageren op 'wat als'-vragen die direct aansluiten op de eigen casus maar niet letterlijk zijn voorbereid.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="3" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Reflectie op leerproces gevraagd</strong>
+                  <span>De student reflecteert op het eigen leerproces, obstakels en groei — niet alleen op het eindresultaat.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="3" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Groepswerk individueel verantwoord</strong>
+                  <span>Bij groepsopdrachten is er een individueel reflectiemoment waardoor elke student de eigen bijdrage en begrip aantoont.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="3" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Mondeling bijdraagt aan eindcijfer</strong>
+                  <span>Het mondelinge reflectiemoment weegt mee in de beoordeling (bijv. 20–30%) zodat studenten het serieus nemen.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dimensie 4: Toetsontwerp en beleid -->
+          <div class="checklist-card" data-dimension="4">
+            <div class="card-header">
+              <div class="dimension-icon d4">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div>
+                <h3>Toetsontwerp & beleid</h3>
+                <p class="card-sub">Transparantie, afspraken en constructive alignment in lijn met OER</p>
+              </div>
+              <div class="dimension-score" id="d4-score">0/7</div>
+            </div>
+            <div class="checklist-items" id="dim4-items">
+              <label class="check-item">
+                <input type="checkbox" data-dim="4" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>AI-gebruik expliciet beschreven in studiehandleiding</strong>
+                  <span>De studiehandleiding of Brightspace-omgeving specificeert concreet of en hoe AI mag worden ingezet bij deze toets (conform HvA OER 2024/25).</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="4" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Constructive alignment gewaarborgd</strong>
+                  <span>Leerdoelen, leeractiviteiten en toetsvorm zijn op elkaar afgestemd. AI-gebruik verstoort dit alignment niet.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="4" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Two-Lane approach overwogen</strong>
+                  <span>Er is bewust nagedacht over de verhouding Assessment of Learning (summatief) en Assessment for/as Learning (formatief), conform Npuls two-lane benadering.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="4" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Gelijke toegang tot AI-tools</strong>
+                  <span>Als AI gebruik is toegestaan, is geborgd dat alle studenten gelijke toegang hebben tot dezelfde tools (geen betalende vs. gratis versie voordeel).</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="4" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Privacybescherming geborgd (AVG)</strong>
+                  <span>Studenten uploaden geen persoonsgegevens of auteursrechtelijk beschermd materiaal naar externe AI-tools. Instructies zijn duidelijk.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="4" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Meerdere datapunten (programmatisch toetsen)</strong>
+                  <span>Het oordeel over de student is gebaseerd op meerdere bewijsstukken in de loop van de cursus, niet op één enkel eindproduct.</span>
+                </div>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-dim="4" />
+                <span class="checkmark"></span>
+                <div class="check-content">
+                  <strong>Toets afgestemd in team</strong>
+                  <span>Het toetsontwerp is besproken met collega-docenten en/of de toetscommissie en sluit aan bij het bredere toetsbeleid van de opleiding.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score Result Panel -->
+        <div class="result-panel" id="result-panel">
+          <div class="result-icon" id="result-icon">📋</div>
+          <div class="result-body">
+            <h3 id="result-title">Vink criteria aan om je score te zien</h3>
+            <p id="result-text">Loop de vier dimensies door en vink aan welke criteria van toepassing zijn op jouw toets.</p>
+          </div>
+          <button class="btn btn-outline" onclick="resetChecklist()">Reset checklist</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: BESLISSINGSBOOM -->
+    <section id="section-beslissingsboom" class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Beslissingsboom</h2>
+          <p>Volg de stappen om te bepalen welk toetsontwerp het beste past bij jouw leerdoelen en context.</p>
+        </div>
+        <div class="tree-container">
+          <div class="tree-step active" id="tree-step-0">
+            <div class="tree-node root">
+              <div class="tree-node-icon">🎯</div>
+              <div class="tree-node-content">
+                <h3>Wat is het primaire doel van deze toets?</h3>
+                <p>Kies het doel dat het beste aansluit bij jouw situatie.</p>
+              </div>
+            </div>
+            <div class="tree-options">
+              <button class="tree-option" onclick="treeNavigate(1, 'summatief')">
+                <strong>Summatief</strong>
+                <span>Beoordelen of student de leerdoelen beheerst (Assessment of Learning)</span>
+              </button>
+              <button class="tree-option" onclick="treeNavigate(1, 'formatief')">
+                <strong>Formatief</strong>
+                <span>Leerproces ondersteunen en inzicht in voortgang geven (Assessment for Learning)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Branch: Summatief -->
+          <div class="tree-step" id="tree-step-summatief">
+            <div class="tree-breadcrumb"><button onclick="treeBack('tree-step-0')">← Terug</button> Summatief toetsen</div>
+            <div class="tree-node">
+              <div class="tree-node-icon">📊</div>
+              <div class="tree-node-content">
+                <h3>Kan een AI-tool de toets grotendeels maken en daarmee slagen?</h3>
+                <p>Test dit: geef de volledige opdrachttekst aan ChatGPT of Copilot. Is het resultaat voldoende?</p>
+              </div>
+            </div>
+            <div class="tree-options">
+              <button class="tree-option warning" onclick="treeNavigate('summatief', 'herontwerp')">
+                <strong>Ja, AI slaagt</strong>
+                <span>De toets is niet AI-robuust. Herontwerp nodig.</span>
+              </button>
+              <button class="tree-option" onclick="treeNavigate('summatief', 'versterken')">
+                <strong>Deels — met moeite</strong>
+                <span>AI maakt iets maar het is onvoldoende of generiek.</span>
+              </button>
+              <button class="tree-option success" onclick="treeNavigate('summatief', 'valide')">
+                <strong>Nee, AI slaagt niet</strong>
+                <span>De toets is al deels AI-robuust. Controleer resterende criteria.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Branch: Herontwerp -->
+          <div class="tree-step" id="tree-step-herontwerp">
+            <div class="tree-breadcrumb"><button onclick="treeBack('tree-step-summatief')">← Terug</button> Herontwerp nodig</div>
+            <div class="tree-node warning-node">
+              <div class="tree-node-icon">⚠️</div>
+              <div class="tree-node-content">
+                <h3>Welke strategie past bij jouw vakgebied?</h3>
+                <p>Kies de aanpak die het meest haalbaar is in jouw onderwijscontext.</p>
+              </div>
+            </div>
+            <div class="tree-options">
+              <button class="tree-option" onclick="showAdvice('mondeling')">
+                <strong>Mondeling examen / verdediging</strong>
+                <span>Voeg een verplicht gesprek toe waarbij de student de eigen keuzes verantwoordt.</span>
+              </button>
+              <button class="tree-option" onclick="showAdvice('casus')">
+                <strong>Unieke casus met actuele data</strong>
+                <span>Gebruik data of situaties die te recent zijn voor AI-trainingsdata.</span>
+              </button>
+              <button class="tree-option" onclick="showAdvice('portfolio')">
+                <strong>Portfolio / proceslogboek</strong>
+                <span>Maak het leerproces zichtbaar en beoordelbaar, niet alleen het eindresultaat.</span>
+              </button>
+              <button class="tree-option" onclick="showAdvice('veldwerk')">
+                <strong>Veldwerk / primaire data</strong>
+                <span>Verplicht interviews, observaties of eigen dataverzameling die AI niet kan leveren.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Branch: Versterken -->
+          <div class="tree-step" id="tree-step-versterken">
+            <div class="tree-breadcrumb"><button onclick="treeBack('tree-step-summatief')">← Terug</button> Toets versterken</div>
+            <div class="tree-node">
+              <div class="tree-node-icon">🔧</div>
+              <div class="tree-node-content">
+                <h3>Welk element ontbreekt nog?</h3>
+                <p>Voeg minimaal één van deze elementen toe om de AI-robuustheid te vergroten.</p>
+              </div>
+            </div>
+            <div class="tree-advice-grid">
+              <div class="tree-advice-card">
+                <h4>Persoonlijk anker toevoegen</h4>
+                <p>Koppel de opdracht aan een concrete persoonlijke ervaring, stagebevinding of eigen onderzoeksdata die uniek is voor de student.</p>
+                <div class="advice-example">Voorbeeld: 'Analyseer de communicatiestrategie van de organisatie waar jij stage loopt.'</div>
+              </div>
+              <div class="tree-advice-card">
+                <h4>Mondeling reflectiemoment</h4>
+                <p>Voeg een kort gesprek (10–15 min) toe na inlevering waarbij de student de eigen keuzes toelicht.</p>
+                <div class="advice-example">Conform HvA OER 2024/25: docent mag 'aanvullend onderzoek' doen bij vermoeden van ongeoorloofd AI-gebruik.</div>
+              </div>
+              <div class="tree-advice-card">
+                <h4>Specificeer AI-gebruik</h4>
+                <p>Beschrijf exact welk AI-gebruik is toegestaan en verplicht transparantie-verantwoording als bijlage.</p>
+                <div class="advice-example">Gebruik de HvA AI-waaier om het gewenste niveau van AI-betrokkenheid te communiceren.</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: var(--space-6)" onclick="treeNavigate('versterken', 'valide')">Controleer eindcriteria →</button>
+          </div>
+
+          <!-- Branch: Valide -->
+          <div class="tree-step" id="tree-step-valide">
+            <div class="tree-breadcrumb"><button onclick="treeBack('tree-step-summatief')">← Terug</button> Validiteitscheck</div>
+            <div class="tree-node success-node">
+              <div class="tree-node-icon">✅</div>
+              <div class="tree-node-content">
+                <h3>Definitieve validatievragen</h3>
+                <p>Beantwoord deze vragen voordat je de toets uitgeeft. Alle antwoorden moeten 'ja' zijn.</p>
+              </div>
+            </div>
+            <div class="validation-checklist">
+              <label class="val-item"><input type="checkbox" /><span>Is het AI-gebruik beleid beschreven in de studiehandleiding?</span></label>
+              <label class="val-item"><input type="checkbox" /><span>Zijn de beoordelingscriteria transparant gedeeld met studenten?</span></label>
+              <label class="val-item"><input type="checkbox" /><span>Is de toets besproken met collega's of de toetscommissie?</span></label>
+              <label class="val-item"><input type="checkbox" /><span>Is constructive alignment aangetoond (doel–activiteit–toetsvorm)?</span></label>
+              <label class="val-item"><input type="checkbox" /><span>Zijn privacyaspecten (AVG) afgedekt voor eventueel AI-gebruik?</span></label>
+              <label class="val-item"><input type="checkbox" /><span>Is de toets haalbaar qua werklast voor studenten én beoordelaars?</span></label>
+            </div>
+          </div>
+
+          <!-- Branch: Formatief -->
+          <div class="tree-step" id="tree-step-formatief">
+            <div class="tree-breadcrumb"><button onclick="treeBack('tree-step-0')">← Terug</button> Formatief toetsen</div>
+            <div class="tree-node">
+              <div class="tree-node-icon">🌱</div>
+              <div class="tree-node-content">
+                <h3>Wat wil je monitoren in het leerproces?</h3>
+                <p>Bij formatief toetsen staat het leren centraal. AI kan hier bewust ingezet worden als leerpartner.</p>
+              </div>
+            </div>
+            <div class="tree-options">
+              <button class="tree-option" onclick="showAdvice('reflectie-form')">
+                <strong>Conceptueel begrip</strong>
+                <span>Wil je weten of studenten de kernconcepten begrijpen en kunnen verbinden.</span>
+              </button>
+              <button class="tree-option" onclick="showAdvice('schrijf-form')">
+                <strong>Schrijf- en redeneervaardigheid</strong>
+                <span>Wil je de ontwikkeling van argumentatie en schrijfstijl volgen.</span>
+              </button>
+              <button class="tree-option" onclick="showAdvice('ai-form')">
+                <strong>AI-geletterdheid</strong>
+                <span>Wil je dat studenten leren omgaan met AI als professioneel gereedschap.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Advice overlays -->
+          <div class="advice-overlay" id="advice-panel" style="display:none">
+            <div class="advice-box">
+              <button class="close-advice" onclick="closeAdvice()">×</button>
+              <div id="advice-content"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TOETSVORMEN -->
+    <section id="section-toetsvormen" class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>AI-Bewuste Toetsvormen per Vakgebied</h2>
+          <p>Concrete voorbeelden van toetsvormen die AI-robuust zijn, inclusief implementatietips en valkuilen.</p>
+        </div>
+
+        <div class="vakgebied-filter">
+          <button class="filter-btn active" data-filter="all">Alle vakgebieden</button>
+          <button class="filter-btn" data-filter="communicatie">Communicatie & Media</button>
+          <button class="filter-btn" data-filter="gezondheid">Gezondheidszorg</button>
+          <button class="filter-btn" data-filter="bedrijfskunde">Bedrijfskunde</button>
+          <button class="filter-btn" data-filter="techniek">Techniek & ICT</button>
+          <button class="filter-btn" data-filter="sociaal">Sociaal & Pedagogisch</button>
+          <button class="filter-btn" data-filter="recht">Recht & Bestuur</button>
+          <button class="filter-btn" data-filter="creatief">Creatief & Design</button>
+        </div>
+
+        <div class="toetsvormen-grid" id="toetsvormen-grid">
+
+          <!-- Communicatie & Media -->
+          <div class="toets-card" data-vakgebied="communicatie">
+            <div class="toets-badge">Communicatie & Media</div>
+            <h3>Mediapraktijkanalyse met stagebron</h3>
+            <p>Studenten analyseren de communicatiestrategie van hun stageorganisatie op basis van intern materiaal (briefings, strategie-documenten, vergaderverslagen) dat niet openbaar is.</p>
+            <div class="toets-meta">
+              <div class="meta-item">
+                <strong>AI-robuustheid</strong>
+                <span class="robustness high">Hoog</span>
+              </div>
+              <div class="meta-item">
+                <strong>Toetsvorm</strong>
+                <span>Analyse + presentatie</span>
+              </div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Verplicht twee artefacten uit de stageorganisatie als bijlage die bewijzen dat de analyse op echte bronnen is gebaseerd.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> Studenten kunnen stageorganisaties verzinnen of beschrijving vaag houden. Vraag een stagebegeleidershandtekening op de bronverklaring.</div>
+            </div>
+            <div class="toets-variant">
+              <strong>Mondelinge variant:</strong> Verdediging waarbij de student drie willekeurige keuzes in de analyse toelicht en ingaat op alternatieve benaderingen.
+            </div>
+          </div>
+
+          <div class="toets-card" data-vakgebied="communicatie">
+            <div class="toets-badge">Communicatie & Media</div>
+            <h3>AI-ondersteunde contentcreatie met verantwoording</h3>
+            <p>Studenten mogen AI gebruiken voor een campagneontwerp, maar documenteren elke prompt, beoordelen de AI-output kritisch en verdedigen alle uiteindelijke keuzes mondeling.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness medium">Medium</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Portfolio + mondeling</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Beoordeel de promptlogica en kritische reflectie op AI-output zwaarder dan het eindproduct zelf.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> Studenten die AI ongereflecteerd overnemen. Gebruik een rubric die expliciet 'kritische evaluatie van AI-suggesties' beoordeelt.</div>
+            </div>
+            <div class="toets-variant">
+              <strong>Alternatief:</strong> Laat studenten de AI-output verbeteren en documenteer het iteratieproces ('AI gaf X, maar ik koos Y omdat...').
+            </div>
+          </div>
+
+          <!-- Gezondheidszorg -->
+          <div class="toets-card" data-vakgebied="gezondheid">
+            <div class="toets-badge">Gezondheidszorg</div>
+            <h3>OSCE / Praktijksimulatie</h3>
+            <p>Gestructureerde klinische of verpleegkundige beoordeling in een gesimuleerde patiëntsituatie. Studenten voeren handelingen uit en communiceren live met een gestandaardiseerde patiënt.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness high">Hoog</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Praktijksimulatie</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Voeg onverwachte complicaties toe die niet in de opdracht staan beschreven. Studenten moeten direct reageren.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> Gestandaardiseerde scenario's worden online gedeeld. Vernieuw casussen elk semester.</div>
+            </div>
+            <div class="toets-variant">
+              <strong>AI-integratie:</strong> Studenten gebruiken AI als 'second opinion' en beoordelen mondeling of de AI-suggestie in de gegeven context passend is.
+            </div>
+          </div>
+
+          <div class="toets-card" data-vakgebied="gezondheid">
+            <div class="toets-badge">Gezondheidszorg</div>
+            <h3>Reflectief casusdossier met patiëntcontact</h3>
+            <p>Studenten documenteren een eigen patiëntcasus (geanonimiseerd) inclusief klinische redenering, genomen beslissingen en reflectie op dilemma's die ze persoonlijk hebben meegemaakt.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness high">Hoog</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Dossier + gesprek</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Vraag specifieke tijdstippen, reacties van de patiënt en persoonlijke gevoelens — elementen die AI niet kan kennen.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> Privacy (AVG). Zorg voor een protocol voor anonimisering en onderteken met student een geheimhoudingsverklaring.</div>
+            </div>
+          </div>
+
+          <!-- Bedrijfskunde -->
+          <div class="toets-card" data-vakgebied="bedrijfskunde">
+            <div class="toets-badge">Bedrijfskunde</div>
+            <h3>Live business case met actuele bedrijfsdata</h3>
+            <p>Studenten ontvangen 48 uur voor het examen echte (geanonimiseerde) bedrijfscijfers van een regionale onderneming. De analyse en het advies worden mondeling gepresenteerd aan de 'directie' (docenten).</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness high">Hoog</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Case + presentatie</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Gebruik data van lokale mkb-bedrijven die niet online vindbaar zijn. Samenwerking met de HvA Living Lab of businesspartners.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> AI kan wel helpen met de analysestructuur. Beoordeel de specificiteit van de aanbevelingen op de unieke bedrijfscontext.</div>
+            </div>
+          </div>
+
+          <div class="toets-card" data-vakgebied="bedrijfskunde">
+            <div class="toets-badge">Bedrijfskunde</div>
+            <h3>Ondernemingsplan met pitchverdediging</h3>
+            <p>Studenten ontwikkelen een ondernemingsplan voor een specifiek lokaal probleem of kans in hun eigen omgeving en verdedigen dit voor een panel inclusief een externe ondernemer.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness medium">Medium</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Plan + pitch</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Verplicht primaire marktonderzoeksdata (interviews of enquêtes) als onderbouwing. AI kan de structuur bieden maar niet de data.</div>
+            </div>
+          </div>
+
+          <!-- Techniek & ICT -->
+          <div class="toets-card" data-vakgebied="techniek">
+            <div class="toets-badge">Techniek & ICT</div>
+            <h3>Code review & pair programming sessie</h3>
+            <p>Studenten presenteren hun code aan een docent en leggen live elke designkeuze, algoritme en mogelijke verbetering uit. De docent vraagt om live aanpassingen.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness high">Hoog</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Mondelinge review</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Vraag live een kleine bugfix of feature-toevoeging tijdens de review. Studenten die AI-code kopieerden zonder begrip falen hier.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> Studenten kunnen AI-gegenereerde code wel begrijpen als ze ermee geoefend hebben. Beoordeel daarom de diepte van begrip (edge cases, alternatieven).</div>
+            </div>
+          </div>
+
+          <div class="toets-card" data-vakgebied="techniek">
+            <div class="toets-badge">Techniek & ICT</div>
+            <h3>AI-geassisteerde ontwikkeling met verantwoording</h3>
+            <p>Studenten gebruiken GitHub Copilot of ChatGPT bewust en documenteren welke AI-suggesties ze accepteerden, aanpasten of verwierpen en waarom — inclusief reflectie op de ethische aspecten.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness medium">Medium</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Portfolio + logboek</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Dit bereidt studenten voor op echte beroepspraktijk. Beoordeel de kwaliteit van hun promptkeuzes en kritisch oordeel over AI-output.</div>
+            </div>
+          </div>
+
+          <!-- Sociaal & Pedagogisch -->
+          <div class="toets-card" data-vakgebied="sociaal">
+            <div class="toets-badge">Sociaal & Pedagogisch</div>
+            <h3>Casusbespreking vanuit eigen praktijk</h3>
+            <p>Studenten brengen een eigen casus uit hun stage of werkveld in en worden door medestudenten en docent bevraagd op hun professionele redenering en ethische overwegingen.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness high">Hoog</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Intervisie / groepsgesprek</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Leg de nadruk op persoonlijk dilemma en emotionele intelligentie — dimensies die AI niet authentiek kan nabootsen.</div>
+            </div>
+          </div>
+
+          <!-- Recht & Bestuur -->
+          <div class="toets-card" data-vakgebied="recht">
+            <div class="toets-badge">Recht & Bestuur</div>
+            <h3>Actuele jurisprudentie-analyse met mondeling</h3>
+            <p>Studenten analyseren een rechterlijk vonnis uit de afgelopen vier weken en passen relevante wetsartikelen toe. De analyse wordt mondeling verdedigd met stellingen.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness high">Hoog</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Analyse + mondeling</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Recente jurisprudentie (< 4 weken) is buiten AI-trainingsdata. Controleer of de casus vindbaar is via LegalIntelligence.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> AI kan juridische redeneerstructuren wel genereren. Toets op de specifieke toepassing op de unieke casus.</div>
+            </div>
+          </div>
+
+          <!-- Creatief & Design -->
+          <div class="toets-card" data-vakgebied="creatief">
+            <div class="toets-badge">Creatief & Design</div>
+            <h3>Iteratief designproces met briefverantwoording</h3>
+            <p>Studenten ontwerpen voor een echte opdrachtgever (community partner of interne klant) en documenteren iteraties, feedbackmomenten en beslissingen in een procesboek.</p>
+            <div class="toets-meta">
+              <div class="meta-item"><strong>AI-robuustheid</strong><span class="robustness high">Hoog</span></div>
+              <div class="meta-item"><strong>Toetsvorm</strong><span>Portfolio + presentatie</span></div>
+            </div>
+            <div class="toets-tips">
+              <div class="tip-item">💡 <strong>Tip:</strong> Beoordeel de designbeslissingen en klantgesprekken, niet alleen het eindontwerp. AI kan geen echte klantrelatie opbouwen.</div>
+              <div class="tip-item">⚠️ <strong>Valkuil:</strong> Studenten kunnen AI-afbeeldingen presenteren als eigen werk. Verplicht een schets/wireframefase die handmatig of live is gemaakt.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: EXAMENCOMMISSIE -->
+    <section id="section-examencommissie" class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Handleiding voor Examencommissies</h2>
+          <p>Kader voor het definiëren van fraude versus verantwoord AI-gebruik, gebaseerd op Npuls-handreikingen en HvA OER 2024/25.</p>
+        </div>
+
+        <div class="ec-intro-box">
+          <div class="ec-intro-icon">⚖️</div>
+          <div>
+            <h3>Kernprincipe</h3>
+            <p>Het uitgangspunt is niet het opsporen van fraude, maar het borgen dat studenten aantoonbaar zelf de leerdoelen beheersen. AI-detectietools zijn <strong>niet toegestaan</strong> (intellectuele eigendomsrechten; Npuls handreiking examencommissies, april 2024) en geven onbetrouwbare resultaten.</p>
+          </div>
+        </div>
+
+        <div class="ec-grid">
+          <div class="ec-section">
+            <h3>🚦 Kader: Fraude vs. Verantwoord gebruik</h3>
+            <div class="ec-table-wrap">
+              <table class="ec-table">
+                <thead>
+                  <tr>
+                    <th>Situatie</th>
+                    <th>Verantwoord gebruik</th>
+                    <th>Ongeoorloofd gebruik (fraude)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>AI is toegestaan (vermeld in studiehandleiding)</strong></td>
+                    <td>Student gebruikt AI als ondersteuning, toont eigen begrip aan en verantwoordt gebruik transparant</td>
+                    <td>Student lever AI-output in als eigen werk zonder enige bewerking of verantwoording</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AI is niet vermeld in studiehandleiding</strong></td>
+                    <td>Student gebruikt AI alleen voor spellingcontrole of vertaling (taalkundige hulp)</td>
+                    <td>Student gebruikt AI voor inhoudelijke generatie van antwoorden, argumenten of analyses</td>
+                  </tr>
+                  <tr>
+                    <td><strong>AI is expliciet verboden</strong></td>
+                    <td>Geen gebruik van AI-tools voor de toets</td>
+                    <td>Elk gebruik van generatieve AI — ook voor ideeëngeneratie of structuur — is fraude</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Groepswerk</strong></td>
+                    <td>Gezamenlijk gebruik van AI als de groep dit verantwoording kan afleggen</td>
+                    <td>Één groepslid gebruikt AI, anderen weten het niet; geen transparantie</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ec-section">
+            <h3>📋 Procedure bij vermoeden van ongeoorloofd AI-gebruik</h3>
+            <div class="procedure-steps">
+              <div class="proc-step">
+                <div class="proc-num">1</div>
+                <div class="proc-content">
+                  <h4>Redelijk vermoeden vaststellen</h4>
+                  <p>Een vermoeden moet concreet zijn. Let op: stijlbreuk, plotselinge kwaliteitssprong, inconsistente terminologie, of onwaarschijnlijk correcte technische details. <em>Niet</em> op basis van AI-detectietool.</p>
+                  <div class="proc-legal">Conform uitspraak 2 augustus 2023: 'redelijk vermoeden' alleen is onvoldoende basis voor sanctie (Npuls handreiking examencommissies 2024).</div>
+                </div>
+              </div>
+              <div class="proc-step">
+                <div class="proc-num">2</div>
+                <div class="proc-content">
+                  <h4>Aanvullend onderzoek (HvA OER 2024/25)</h4>
+                  <p>De docent mag 'aanvullend onderzoek' doen: een mondeling gesprek waarbij de student vragen beantwoordt over het ingeleverde werk. Dit is een formele bevoegdheid vastgelegd in de nieuwe OER.</p>
+                  <div class="proc-tip">Stel open vragen: 'Vertel me over de keuze voor dit argument.' 'Wat bedoel je hier precies mee?' 'Welke alternatieven heb je overwogen?'</div>
+                </div>
+              </div>
+              <div class="proc-step">
+                <div class="proc-num">3</div>
+                <div class="proc-content">
+                  <h4>Documentatie</h4>
+                  <p>Leg de vermoedens, het gesprek en de bevindingen schriftelijk vast. Nodig een tweede beoordelaar uit als getuige bij het aanvullend gesprek.</p>
+                </div>
+              </div>
+              <div class="proc-step">
+                <div class="proc-num">4</div>
+                <div class="proc-content">
+                  <h4>Melding bij examencommissie</h4>
+                  <p>Bij sterk vermoeden meldt de docent de zaak bij de examencommissie met alle documentatie. De examencommissie beoordeelt per geval en neemt het besluit over eventuele sanctie.</p>
+                  <div class="proc-legal">De examencommissie heeft de wettelijke bevoegdheid fraude vast te stellen en te sanctioneren (WHW art. 7.12b).</div>
+                </div>
+              </div>
+              <div class="proc-step">
+                <div class="proc-num">5</div>
+                <div class="proc-content">
+                  <h4>Sanctie en hoor-en-wederhoor</h4>
+                  <p>De student heeft recht op wederhoor voordat een sanctie wordt opgelegd. Sancties variëren van herkansing tot ongeldigverklaring van de toets, afhankelijk van de ernst.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ec-section">
+            <h3>📝 Beleidssjabloon voor studiehandleiding</h3>
+            <p style="margin-bottom: var(--space-4); color: var(--color-text-muted);">Kopieer en pas aan naar de specifieke toetssituatie. Gebruik de 'AI-waaier' van Npuls voor visualisatie van het toegestane niveau.</p>
+            <div class="template-tabs">
+              <button class="tmpl-tab active" data-tmpl="forbidden">AI verboden</button>
+              <button class="tmpl-tab" data-tmpl="limited">AI beperkt toegestaan</button>
+              <button class="tmpl-tab" data-tmpl="allowed">AI toegestaan</button>
+            </div>
+            <div class="template-box" id="tmpl-forbidden">
+              <p><strong>Gebruik van generatieve AI bij deze toets:</strong></p>
+              <p>Het gebruik van generatieve AI-tools (zoals ChatGPT, Copilot, Gemini of vergelijkbare tools) is bij deze toets <strong>niet toegestaan</strong>, behalve voor spellingcontrole en grammaticacontrole. Dit geldt voor alle onderdelen van de opdracht, inclusief de voorbereiding, het schrijfproces en de eindoplevering.</p>
+              <p>Gebruik van AI voor inhoudelijke generatie wordt beschouwd als fraude conform de HvA Onderwijs- en Examenregeling 2024/25. De docent behoudt het recht aanvullend onderzoek te doen bij vermoeden van ongeoorloofd gebruik.</p>
+            </div>
+            <div class="template-box hidden" id="tmpl-limited">
+              <p><strong>Gebruik van generatieve AI bij deze toets:</strong></p>
+              <p>Bij deze toets is het gebruik van generatieve AI-tools toegestaan voor de volgende specifieke doeleinden: [<em>vul in, bijv.: brainstormen van eerste ideeën, taalkundige verbetering van conceptteksten, literatuurzoekstrategie verkennen</em>].</p>
+              <p>AI-gebruik is <strong>niet</strong> toegestaan voor: [<em>vul in, bijv.: het genereren van de analyse, het schrijven van conclusies, het opstellen van aanbevelingen</em>].</p>
+              <p><strong>Transparantieverplichting:</strong> Studenten voegen als bijlage een AI-verantwoording toe met: (1) welke tool en versie, (2) welk doel, (3) welke prompts zijn gebruikt, (4) hoe de output is bewerkt of beoordeeld.</p>
+            </div>
+            <div class="template-box hidden" id="tmpl-allowed">
+              <p><strong>Gebruik van generatieve AI bij deze toets:</strong></p>
+              <p>Het gebruik van generatieve AI-tools is bij deze toets toegestaan. AI wordt beschouwd als een professioneel hulpmiddel, vergelijkbaar met een zoekmotor of statistisch softwarepakket.</p>
+              <p><strong>Transparantieverplichting (verplicht):</strong> Studenten voegen als bijlage een AI-verantwoording toe met: (1) welke tool en versie is gebruikt, (2) voor welk onderdeel en doel, (3) welke prompts zijn ingezet, (4) hoe de AI-output kritisch is beoordeeld en bewerkt.</p>
+              <p>Let op: het inleveren van onbewerkte AI-output als eigen werk, zonder kritische bewerking en verantwoording, wordt beschouwd als fraude. Studenten moeten aantoonbaar eigen inzicht en oordeel tonen.</p>
+            </div>
+          </div>
+
+          <div class="ec-section">
+            <h3>🗂 Bronnen & Verwijzingen</h3>
+            <div class="sources-grid">
+              <a href="https://npuls.nl/kennisbank/visie-op-toetsing-examinering-en-ai-handreikingen" target="_blank" class="source-card">
+                <div class="source-org">Npuls</div>
+                <div class="source-title">Visie op toetsing, examinering en AI + handreikingen (mei 2025)</div>
+                <div class="source-desc">Landelijke visie met four handreikingen voor AI-bewuste toetspraktijken in mbo, hbo en wo.</div>
+              </a>
+              <a href="https://community-data-ai.npuls.nl/file/download/cdf31042-bdd5-4a83-bf18-ce472e1a4fe6/ai_handreikingexamencommissies_examinatoren_versieapril24_def.pdf" target="_blank" class="source-card">
+                <div class="source-org">Npuls</div>
+                <div class="source-title">Handreiking AI voor examencommissies (april 2024)</div>
+                <div class="source-desc">Taken, bevoegdheden en procedures voor examencommissies bij fraude en verantwoord AI-gebruik.</div>
+              </a>
+              <a href="https://www.hva.nl/onderwijs-en-innovatieplein/ai-en-toetsing" target="_blank" class="source-card">
+                <div class="source-org">HvA</div>
+                <div class="source-title">AI in je onderwijs — HvA Richtlijnen</div>
+                <div class="source-desc">HvA-richtlijnen en adviezen voor docenten over GenAI in onderwijs en toetsing.</div>
+              </a>
+              <a href="https://hvana.nl/nieuws/hva-verheldert-regels-bij-chatbotfraude-docent-mag-student-extra-overhoren" target="_blank" class="source-card">
+                <div class="source-org">HvA</div>
+                <div class="source-title">HvA verheldert regels bij chatbotfraude (OER 2024/25)</div>
+                <div class="source-desc">Docenten mogen aanvullend onderzoek doen bij vermoeden van ongeoorloofd AI-gebruik.</div>
+              </a>
+              <a href="https://vu.nl/nl/medewerker/didactiek/ai-bestendig-toetsen-met-de-tweebaansbenadering" target="_blank" class="source-card">
+                <div class="source-org">VU Amsterdam</div>
+                <div class="source-title">AI-bewust toetsen met de tweebaansbenadering</div>
+                <div class="source-desc">Balans tussen Assessment of Learning en Assessment for Learning in een AI-context.</div>
+              </a>
+              <a href="https://research.hva.nl/en/publications/zeven-lessen-voor-ai-robuust-toetsontwerp-in-het-hoger-onderwijs/" target="_blank" class="source-card">
+                <div class="source-org">HvA Lectoraat</div>
+                <div class="source-title">Zeven lessen voor AI-robuust toetsontwerp in het HO</div>
+                <div class="source-desc">Evidence-informed lessen uit HvA-onderzoek naar AI-robuust toetsontwerp.</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="12" height="12" rx="2" fill="currentColor" opacity="0.9"/>
+          <rect x="20" y="4" width="12" height="12" rx="2" fill="currentColor" opacity="0.5"/>
+          <rect x="4" y="20" width="12" height="12" rx="2" fill="currentColor" opacity="0.5"/>
+          <rect x="20" y="20" width="12" height="12" rx="2" fill="currentColor" opacity="0.2"/>
+        </svg>
+        <span>AI-Robuust Toetsen</span>
+      </div>
+      <p class="footer-note">Gebaseerd op Npuls Visie op toetsing en AI (mei 2025), HvA OER 2024/25 en HvA-richtlijnen GenAI in onderwijs. Geen juridisch advies — raadpleeg altijd de eigen examencommissie en juridische dienst.</p>
+      <div class="footer-links">
+        <a href="https://npuls.nl/kennisbank/visie-op-toetsing-examinering-en-ai-handreikingen" target="_blank">Npuls kennisbank</a>
+        <a href="https://www.hva.nl/onderwijs-en-innovatieplein/ai-en-toetsing" target="_blank">HvA AI-toetsing</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
